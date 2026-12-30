@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,10 +8,10 @@
 <title>NEXO — Connect beyond</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:dark;--bg:#09090b;--panel:#111114;--panel2:#18181c;--line:#29292f;--text:#f5f5f7;--muted:#92929d;--accent:#fff;--danger:#ff626d}
+:root{color-scheme:dark;--bg:#09090b;--panel:#111114;--panel2:#18181c;--line:#29292f;--text:#f5f5f7;--muted:#92929d;--danger:#ff626d}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at top,#17171d 0%,#09090b 55%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-button,input,textarea{font:inherit}
+button,input{font:inherit}
 button{cursor:pointer;border:0;color:inherit}
 .hidden{display:none!important}
 .app{max-width:1100px;margin:auto;min-height:100vh;padding:20px}
@@ -18,8 +19,8 @@ button{cursor:pointer;border:0;color:inherit}
 .tag{color:var(--muted);font-size:12px;margin-top:3px}
 .auth-wrap{min-height:90vh;display:grid;place-items:center}
 .auth{width:min(420px,100%);background:#121216dd;border:1px solid var(--line);border-radius:25px;padding:27px;box-shadow:0 25px 90px #0008;backdrop-filter:blur(20px)}
-.auth .brand{text-align:center;margin-bottom:5px}
-.auth .tag{text-align:center;margin-bottom:25px}
+.auth .brand,.auth .tag{text-align:center}
+.auth .tag{margin-bottom:25px}
 .field{width:100%;padding:14px 15px;border-radius:13px;border:1px solid var(--line);background:#0b0b0e;color:var(--text);outline:none;margin:7px 0}
 .field:focus{border-color:#777}
 .primary{background:#f4f4f5;color:#111;padding:13px 17px;border-radius:13px;font-weight:750;width:100%;margin-top:10px}
@@ -46,20 +47,29 @@ button{cursor:pointer;border:0;color:inherit}
 .chat-panel{display:flex;flex-direction:column}
 .empty{height:100%;display:grid;place-items:center;text-align:center;padding:25px;color:var(--muted)}
 .conversation-head{padding:13px 17px;border-bottom:1px solid #ffffff16;display:flex;align-items:center;gap:12px;background:#17131dcc;backdrop-filter:blur(24px);z-index:2;min-height:76px}
-.conversation-head .avatar{width:46px;height:46px;border:1px solid #ffffff35;box-shadow:0 4px 18px #0006}
 .peer-meta{min-width:0;flex:1}
-.peer-meta .chat-name{font-size:16px}
 .peer-status{font-size:12px;color:#c5b9c9;margin-top:3px}
-.messages{flex:1;overflow:auto;padding:18px 16px 22px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(ellipse at 18% 8%,#8d3c6333,transparent 35%),radial-gradient(ellipse at 90% 65%,#4b3b9630,transparent 38%),linear-gradient(145deg,#21141b 0%,#17121b 48%,#10131c 100%)}
-.date-divider{align-self:center;margin:10px 0 7px;padding:6px 13px;border-radius:20px;background:#17151bc9;border:1px solid #ffffff16;color:#fff;font-size:12px;box-shadow:0 4px 14px #0003}
+.pinned-bar{display:none;padding:10px 15px;background:#1d1925;border-bottom:1px solid #ffffff18;cursor:pointer}
+.pinned-bar.show{display:flex;align-items:center;gap:10px}
+.pinned-copy{min-width:0;flex:1}
+.pinned-copy b{display:block;font-size:12px;color:#c9a8ff}
+.pinned-copy span{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.messages{flex:1;overflow:auto;padding:18px 16px 22px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(ellipse at 18% 8%,#8d3c6333,transparent 35%),radial-gradient(ellipse at 90% 65%,#4b3b9630,transparent 38%),linear-gradient(145deg,#21141b,#17121b 48%,#10131c)}
+.date-divider{align-self:center;margin:10px 0 7px;padding:6px 13px;border-radius:20px;background:#17151bc9;border:1px solid #ffffff16;color:#fff;font-size:12px}
 .bubble{max-width:min(82%,540px);padding:10px 13px 7px;border-radius:19px 19px 19px 6px;background:#29252dcc;border:1px solid #ffffff0d;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap;box-shadow:0 5px 16px #0002;backdrop-filter:blur(14px);line-height:1.35;animation:popIn .18s ease-out}
 .bubble.mine{background:linear-gradient(125deg,#9843db,#6748ed 60%,#4268ed);color:#fff;align-self:flex-end;border-radius:19px 19px 6px 19px;border:1px solid #ffffff20}
 .time{font-size:10px;opacity:.65;margin-top:5px;text-align:right;white-space:nowrap}
-.bubble.mine .time{color:#f2eaff}
+.bubble img.media-image{display:block;max-width:100%;max-height:360px;border-radius:12px;margin-bottom:6px;cursor:pointer}
+.bubble audio{display:block;max-width:100%;width:250px;height:40px;margin:4px 0}
+.bubble.pinned{outline:1px solid #c69aff}
+.bubble-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:5px}
+.bubble-actions button{background:#0002;border-radius:8px;padding:4px 7px;font-size:11px;color:inherit}
 .composer{padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #ffffff18;display:flex;align-items:center;gap:8px;background:#17131dd9;backdrop-filter:blur(25px)}
 .composer input{margin:0;flex:1;min-width:0;background:#ffffff0b;border:1px solid #ffffff16;border-radius:24px;padding:13px 15px}
-.composer-tool{width:42px;height:42px;flex:none;border-radius:50%;background:#ffffff0a;border:1px solid #ffffff19;color:#e9ddeb;font-size:21px}
-.send{width:43px;height:43px;flex:none;border-radius:50%;background:linear-gradient(135deg,#a344dc,#5264f0);color:#fff;font-size:18px;box-shadow:0 5px 18px #7649db55}
+.composer-tool{width:42px;height:42px;flex:none;border-radius:50%;background:#ffffff0a;border:1px solid #ffffff19;color:#e9ddeb;font-size:20px}
+.send{width:43px;height:43px;flex:none;border-radius:50%;background:linear-gradient(135deg,#a344dc,#5264f0);color:#fff;font-size:18px}
+.recording{background:#b8324b!important;color:white!important;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
 @keyframes popIn{from{opacity:0;transform:translateY(5px) scale(.98)}to{opacity:1;transform:none}}
 .modal-back{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:18px;z-index:5}
 .modal{width:min(460px,100%);max-height:80vh;overflow:auto;background:#151519;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 70px #0009}
@@ -97,10 +107,7 @@ button{cursor:pointer;border:0;color:inherit}
 </div>
 <button id="authButton" class="primary" onclick="submitAuth()">Войти</button>
 <div id="authError" class="error"></div>
-<div class="auth-switch">
-<span id="switchText">Нет аккаунта?</span>
-<button class="link" onclick="toggleAuth()">Создать аккаунт</button>
-</div>
+<div class="auth-switch"><span id="switchText">Нет аккаунта?</span> <button class="link" onclick="toggleAuth()">Создать аккаунт</button></div>
 </div>
 </section>
 
@@ -108,48 +115,39 @@ button{cursor:pointer;border:0;color:inherit}
 <aside class="sidebar">
 <div class="side-head">
 <div class="topline">
-<div>
-<div class="brand">NEXO</div>
-<div class="tag">Connect beyond</div>
-</div>
+<div><div class="brand">NEXO</div><div class="tag">Connect beyond</div></div>
 <button class="icon-btn" onclick="openSearch()" aria-label="Найти пользователя">＋</button>
 </div>
 <input id="chatSearch" class="field search" placeholder="Поиск по чатам" oninput="filterChats()">
 </div>
 <div id="chatList" class="chat-list"></div>
 <div class="side-foot">
-<div>
-<b id="myName">Профиль</b>
-<div class="profile-line" id="myUsername"></div>
-</div>
+<div><b id="myName">Профиль</b><div class="profile-line" id="myUsername"></div></div>
 <button class="secondary" onclick="logout()">Выйти</button>
 </div>
 </aside>
 
 <section class="chat-panel">
 <div id="emptyState" class="empty">
-<div>
-<div style="font-size:35px;margin-bottom:10px">✦</div>
-<b style="color:#eee">Добро пожаловать в NEXO</b>
-<p>Выберите чат или найдите пользователя.</p>
-</div>
+<div><div style="font-size:35px;margin-bottom:10px">✦</div><b style="color:#eee">Добро пожаловать в NEXO</b><p>Выберите чат или найдите пользователя.</p></div>
 </div>
 <div id="conversation" class="hidden" style="display:flex;flex-direction:column;height:100%">
 <header class="conversation-head">
-<button class="icon-btn back" onclick="backToChats()" aria-label="Назад">‹</button>
+<button class="icon-btn back" onclick="backToChats()">‹</button>
 <div class="avatar" id="peerAvatar">N</div>
-<div class="peer-meta">
-<div class="chat-name" id="peerName">Чат</div>
-<div class="peer-status" id="peerUsername">NEXO</div>
-</div>
-<button class="icon-btn" onclick="showChatInfo()" aria-label="Информация">⋯</button>
+<div class="peer-meta"><div class="chat-name" id="peerName">Чат</div><div class="peer-status" id="peerUsername">NEXO</div></div>
 </header>
+<div id="pinnedBar" class="pinned-bar" onclick="jumpToPinned()">
+<span>📌</span><div class="pinned-copy"><b>Закреплённое сообщение</b><span id="pinnedText"></span></div>
+<button class="composer-tool" type="button" onclick="event.stopPropagation();unpinMessage()">×</button>
+</div>
 <div id="messages" class="messages"></div>
 <form class="composer" onsubmit="sendMessage(event)">
-<button class="composer-tool" type="button" onclick="insertEmoji()" aria-label="Эмодзи">☺</button>
-<input id="messageInput" class="field" placeholder="Сообщение" autocomplete="off">
-<button class="composer-tool" type="button" onclick="showGiftInfo()" aria-label="Подарки">♧</button>
-<button class="send" type="submit" aria-label="Отправить">➤</button>
+<input id="photoInput" type="file" accept="image/*" hidden onchange="uploadAttachment(this,'image')">
+<button class="composer-tool" type="button" onclick="el('photoInput').click()" title="Отправить фото">📎</button>
+<input id="messageInput" class="field" placeholder="Сообщение..." autocomplete="off">
+<button class="composer-tool" type="button" id="recordButton" onclick="toggleRecording()" title="Записать голосовое">🎙</button>
+<button class="send" type="submit">➤</button>
 </form>
 </div>
 </section>
@@ -158,468 +156,278 @@ button{cursor:pointer;border:0;color:inherit}
 
 <div id="searchModal" class="modal-back hidden" onclick="if(event.target===this)closeSearch()">
 <div class="modal">
-<div class="modal-head">
-<h3 style="margin:0">Найти пользователя</h3>
-<button class="icon-btn" onclick="closeSearch()">×</button>
-</div>
+<div class="modal-head"><h3 style="margin:0">Найти пользователя</h3><button class="icon-btn" onclick="closeSearch()">×</button></div>
 <input id="userSearch" class="field" placeholder="Введите username" oninput="searchUsers()">
 <div id="userResults" class="muted" style="padding:10px 2px">Введите username пользователя.</div>
 </div>
 </div>
 
 <script>
-const SUPABASE_URL = 'https://ossqiqbgcksgusrofvhh.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_K_7UWYSZc7rIdHARlv1HjA_1zzwICK5';
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL='https://ossqiqbgcksgusrofvhh.supabase.co';
+const SUPABASE_KEY='sb_publishable_K_7UWYSZc7rIdHARlv1HjA_1zzwICK5';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser = null;
-let currentProfile = null;
-let activeChatId = null;
-let activePeer = null;
-let messageChannel = null;
-let authMode = 'login';
-let chatsCache = [];
+let currentUser=null,currentProfile=null,activeChatId=null,activePeer=null,messageChannel=null,authMode='login',chatsCache=[];
+let mediaRecorder=null,recordedChunks=[],recordingStream=null,pinnedMessageId=null;
 
-function el(id){
- return document.getElementById(id);
-}
-
-function escapeHtml(s=''){
- return String(s).replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[c]));
-}
-
-function initials(s='NEXO'){
- return (s.trim()[0]||'N').toUpperCase();
-}
+function el(id){return document.getElementById(id)}
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function initials(s='NEXO'){return (s.trim()[0]||'N').toUpperCase()}
 
 function toggleAuth(){
- authMode=authMode==='login'?'register':'login';
- el('registerFields').classList.toggle('hidden',authMode!=='register');
- el('authTitle').textContent=authMode==='login'?'Вход в NEXO':'Создать аккаунт';
- el('authButton').textContent=authMode==='login'?'Войти':'Зарегистрироваться';
- el('switchText').textContent=authMode==='login'?'Нет аккаунта?':'Уже есть аккаунт?';
- document.querySelector('.auth-switch .link').textContent=authMode==='login'?'Создать аккаунт':'Войти';
- el('authError').textContent='';
+authMode=authMode==='login'?'register':'login';
+el('registerFields').classList.toggle('hidden',authMode!=='register');
+el('authTitle').textContent=authMode==='login'?'Вход в NEXO':'Создать аккаунт';
+el('authButton').textContent=authMode==='login'?'Войти':'Зарегистрироваться';
+el('switchText').textContent=authMode==='login'?'Нет аккаунта?':'Уже есть аккаунт?';
+document.querySelector('.auth-switch .link').textContent=authMode==='login'?'Создать аккаунт':'Войти';
+el('authError').textContent='';
 }
 
 async function submitAuth(){
- const email=el('email').value.trim();
- const password=el('password').value;
- el('authError').textContent='';
-
- if(!email||!password){
-  el('authError').textContent='Заполните почту и пароль.';
-  return;
- }
-
- el('authButton').disabled=true;
- let result;
-
- if(authMode==='register'){
-  const username=el('username').value.trim().toLowerCase().replace(/^@/,'');
-  const displayName=el('displayName').value.trim()||username;
-
-  if(!/^[a-z0-9_]{3,24}$/.test(username)){
-   el('authError').textContent='Username: 3–24 символа, латиница, цифры или _.';
-   el('authButton').disabled=false;
-   return;
-  }
-
-  result=await db.auth.signUp({
-   email,
-   password,
-   options:{data:{username,display_name:displayName}}
-  });
- }else{
-  result=await db.auth.signInWithPassword({email,password});
- }
-
- el('authButton').disabled=false;
-
- if(result.error){
-  el('authError').textContent=result.error.message;
-  return;
- }
-
- if(authMode==='register'&&!result.data.session){
-  el('authError').textContent='Проверьте почту и подтвердите регистрацию, затем войдите.';
-  return;
- }
-
- await boot(result.data.user);
+const email=el('email').value.trim(),password=el('password').value;
+el('authError').textContent='';
+if(!email||!password){el('authError').textContent='Заполните почту и пароль.';return}
+el('authButton').disabled=true;
+let result;
+if(authMode==='register'){
+const username=el('username').value.trim().toLowerCase().replace(/^@/,'');
+const displayName=el('displayName').value.trim()||username;
+if(!/^[a-z0-9_]{3,24}$/.test(username)){
+el('authError').textContent='Username: 3–24 символа, латиница, цифры или _.';
+el('authButton').disabled=false;return;
+}
+result=await db.auth.signUp({email,password,options:{data:{username,display_name:displayName}}});
+}else result=await db.auth.signInWithPassword({email,password});
+el('authButton').disabled=false;
+if(result.error){el('authError').textContent=result.error.message;return}
+if(authMode==='register'&&!result.data.session){el('authError').textContent='Проверьте почту и подтвердите регистрацию, затем войдите.';return}
+await boot(result.data.user);
 }
 
 async function boot(user){
- currentUser=user;
-
- const {data,error}=await db.from('profiles')
-  .select('*')
-  .eq('id',user.id)
-  .maybeSingle();
-
- if(error){
-  el('authError').textContent=error.message;
-  return;
- }
-
- if(!data){
-  el('authError').textContent='Профиль ещё создаётся. Выйдите и войдите снова.';
-  return;
- }
-
- currentProfile=data;
- el('myName').textContent=data.display_name||'NEXO User';
- el('myUsername').textContent=data.username?'@'+data.username:'';
-
- el('authView').classList.add('hidden');
- el('mainView').classList.remove('hidden');
-
- await loadChats();
+currentUser=user;
+const {data,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();
+if(error){el('authError').textContent=error.message;return}
+if(!data){el('authError').textContent='Профиль ещё создаётся. Выйдите и войдите снова.';return}
+currentProfile=data;
+el('myName').textContent=data.display_name||'NEXO User';
+el('myUsername').textContent=data.username?'@'+data.username:'';
+el('authView').classList.add('hidden');
+el('mainView').classList.remove('hidden');
+await loadChats();
 }
 
 async function logout(){
- if(messageChannel)await db.removeChannel(messageChannel);
- await db.auth.signOut();
-
- currentUser=null;
- currentProfile=null;
- activeChatId=null;
-
- el('mainView').classList.add('hidden');
- el('authView').classList.remove('hidden');
+if(messageChannel)await db.removeChannel(messageChannel);
+await db.auth.signOut();
+currentUser=null;currentProfile=null;activeChatId=null;activePeer=null;
+el('mainView').classList.add('hidden');
+el('authView').classList.remove('hidden');
 }
 
 async function loadChats(){
- if(!currentUser)return;
-
- const {data:members,error}=await db.from('chat_members')
-  .select('chat_id')
-  .eq('user_id',currentUser.id);
-
- if(error){
-  el('chatList').innerHTML='<p class="muted" style="padding:12px">'+escapeHtml(error.message)+'</p>';
-  return;
- }
-
- const ids=[...new Set((members||[]).map(x=>x.chat_id))];
-
- if(!ids.length){
-  chatsCache=[];
-  renderChats();
-  return;
- }
-
- const {data:allMembers}=await db.from('chat_members')
-  .select('chat_id,user_id')
-  .in('chat_id',ids);
-
- const peerIds=[...new Set((allMembers||[])
-  .filter(x=>x.user_id!==currentUser.id)
-  .map(x=>x.user_id))];
-
- const {data:profiles}=peerIds.length
-  ?await db.from('profiles').select('id,username,display_name,avatar_url').in('id',peerIds)
-  :{data:[]};
-
- const {data:msgs}=await db.from('messages')
-  .select('chat_id,content,created_at')
-  .in('chat_id',ids)
-  .order('created_at',{ascending:false});
-
- chatsCache=ids.map(id=>{
-  const member=(allMembers||[]).find(m=>m.chat_id===id&&m.user_id!==currentUser.id);
-  const peer=(profiles||[]).find(p=>p.id===member?.user_id);
-  const msg=(msgs||[]).find(m=>m.chat_id===id);
-
-  return {
-   id,
-   peer,
-   preview:msg?.content||'Начните общение'
-  };
- }).filter(c=>c.peer);
-
- renderChats();
+if(!currentUser)return;
+const {data:members,error}=await db.from('chat_members').select('chat_id').eq('user_id',currentUser.id);
+if(error){el('chatList').innerHTML='<p class="muted" style="padding:12px">'+escapeHtml(error.message)+'</p>';return}
+const ids=[...new Set((members||[]).map(x=>x.chat_id))];
+if(!ids.length){chatsCache=[];renderChats();return}
+const {data:allMembers}=await db.from('chat_members').select('chat_id,user_id').in('chat_id',ids);
+const peerIds=[...new Set((allMembers||[]).filter(x=>x.user_id!==currentUser.id).map(x=>x.user_id))];
+const {data:profiles}=peerIds.length?await db.from('profiles').select('id,username,display_name,avatar_url').in('id',peerIds):{data:[]};
+const {data:msgs}=await db.from('messages').select('chat_id,content,message_type,created_at').in('chat_id',ids).order('created_at',{ascending:false});
+chatsCache=ids.map(id=>{
+const member=(allMembers||[]).find(m=>m.chat_id===id&&m.user_id!==currentUser.id);
+const peer=(profiles||[]).find(p=>p.id===member?.user_id);
+const msg=(msgs||[]).find(m=>m.chat_id===id);
+const preview=msg?(msg.message_type==='image'?'📷 Фотография':msg.message_type==='audio'?'🎙 Голосовое':msg.content):'Начните общение';
+return {id,peer,preview};
+}).filter(c=>c.peer);
+renderChats();
 }
 
 function renderChats(){
- const q=(el('chatSearch').value||'').toLowerCase();
-
- const list=chatsCache.filter(c=>
-  (c.peer.display_name||'').toLowerCase().includes(q)||
-  (c.peer.username||'').toLowerCase().includes(q)
- );
-
- el('chatList').innerHTML=
- '<div class="chat-item" onclick="openFavorites()"><div class="avatar">★</div><div><div class="chat-name">Избранное</div><div class="chat-preview">Личные заметки</div></div></div>'+
- list.map(c=>`
-  <div class="chat-item ${c.id===activeChatId?'active':''}" onclick="openDirectChat('${c.id}')">
-   <div class="avatar">
-    ${c.peer.avatar_url?`<img src="${escapeHtml(c.peer.avatar_url)}">`:escapeHtml(initials(c.peer.display_name))}
-   </div>
-   <div style="min-width:0">
-    <div class="chat-name">${escapeHtml(c.peer.display_name||c.peer.username||'NEXO User')}</div>
-    <div class="chat-preview">${escapeHtml(c.preview)}</div>
-   </div>
-  </div>
- `).join('');
+const q=(el('chatSearch').value||'').toLowerCase();
+const list=chatsCache.filter(c=>(c.peer.display_name||'').toLowerCase().includes(q)||(c.peer.username||'').toLowerCase().includes(q));
+el('chatList').innerHTML='<div class="chat-item" onclick="openFavorites()"><div class="avatar">★</div><div><div class="chat-name">Избранное</div><div class="chat-preview">Личные заметки</div></div></div>'+
+list.map(c=>`<div class="chat-item ${c.id===activeChatId?'active':''}" onclick="openDirectChat('${c.id}')"><div class="avatar">${c.peer.avatar_url?`<img src="${escapeHtml(c.peer.avatar_url)}">`:escapeHtml(initials(c.peer.display_name))}</div><div style="min-width:0"><div class="chat-name">${escapeHtml(c.peer.display_name||c.peer.username||'NEXO User')}</div><div class="chat-preview">${escapeHtml(c.preview)}</div></div></div>`).join('');
 }
-
-function filterChats(){
- renderChats();
-}
+function filterChats(){renderChats()}
 
 function openFavorites(){
- activeChatId=null;
-
- if(messageChannel){
-  db.removeChannel(messageChannel);
-  messageChannel=null;
- }
-
- el('conversation').classList.add('hidden');
- el('emptyState').classList.remove('hidden');
-
- el('emptyState').innerHTML=
- '<div><div style="font-size:35px">★</div><b style="color:#eee">Избранное</b><p>Личные заметки появятся здесь в следующем обновлении.</p></div>';
-
- el('mainView').classList.add('convo');
+activeChatId=null;
+if(messageChannel){db.removeChannel(messageChannel);messageChannel=null}
+el('conversation').classList.add('hidden');
+el('emptyState').classList.remove('hidden');
+el('emptyState').innerHTML='<div><div style="font-size:35px">★</div><b style="color:#eee">Избранное</b><p>Личные заметки появятся здесь в следующем обновлении.</p></div>';
+el('mainView').classList.add('convo');
 }
 
 function openSearch(){
- el('searchModal').classList.remove('hidden');
- el('userSearch').value='';
- el('userResults').textContent='Введите username пользователя.';
- el('userSearch').focus();
+el('searchModal').classList.remove('hidden');
+el('userSearch').value='';
+el('userResults').textContent='Введите username пользователя.';
+el('userSearch').focus();
 }
-
-function closeSearch(){
- el('searchModal').classList.add('hidden');
-}
-
+function closeSearch(){el('searchModal').classList.add('hidden')}
 let searchTimer;
-
-function searchUsers(){
- clearTimeout(searchTimer);
- searchTimer=setTimeout(runUserSearch,250);
-}
+function searchUsers(){clearTimeout(searchTimer);searchTimer=setTimeout(runUserSearch,250)}
 
 async function runUserSearch(){
- const q=el('userSearch').value.trim().replace(/^@/,'').toLowerCase();
-
- if(q.length<2){
-  el('userResults').textContent='Введите минимум 2 символа.';
-  return;
- }
-
- el('userResults').textContent='Поиск...';
-
- const {data,error}=await db.from('profiles')
-  .select('id,username,display_name,avatar_url')
-  .ilike('username',q+'%')
-  .neq('id',currentUser.id)
-  .limit(20);
-
- if(error){
-  el('userResults').textContent=error.message;
-  return;
- }
-
- if(!data?.length){
-  el('userResults').textContent='Пользователи не найдены.';
-  return;
- }
-
- el('userResults').innerHTML=data.map(u=>`
-  <div class="user-result" onclick="startDirectChat('${u.id}')">
-   <div class="avatar">
-    ${u.avatar_url?`<img src="${escapeHtml(u.avatar_url)}">`:escapeHtml(initials(u.display_name))}
-   </div>
-   <div>
-    <b>${escapeHtml(u.display_name||'NEXO User')}</b>
-    <div class="profile-line">@${escapeHtml(u.username||'')}</div>
-   </div>
-  </div>
- `).join('');
+const q=el('userSearch').value.trim().replace(/^@/,'').toLowerCase();
+if(q.length<2){el('userResults').textContent='Введите минимум 2 символа.';return}
+el('userResults').textContent='Поиск...';
+const {data,error}=await db.from('profiles').select('id,username,display_name,avatar_url').ilike('username',q+'%').neq('id',currentUser.id).limit(20);
+if(error){el('userResults').textContent=error.message;return}
+if(!data?.length){el('userResults').textContent='Пользователи не найдены.';return}
+el('userResults').innerHTML=data.map(u=>`<div class="user-result" onclick="startDirectChat('${u.id}')"><div class="avatar">${u.avatar_url?`<img src="${escapeHtml(u.avatar_url)}">`:escapeHtml(initials(u.display_name))}</div><div><b>${escapeHtml(u.display_name||'NEXO User')}</b><div class="profile-line">@${escapeHtml(u.username||'')}</div></div></div>`).join('');
 }
 
 async function startDirectChat(userId){
- const {data,error}=await db.rpc('create_direct_chat',{
-  p_target_user:userId
- });
-
- if(error){
-  el('userResults').textContent=error.message;
-  return;
- }
-
- closeSearch();
- await loadChats();
- await openDirectChat(data);
+const {data,error}=await db.rpc('create_direct_chat',{p_target_user:userId});
+if(error){el('userResults').textContent=error.message;return}
+closeSearch();await loadChats();await openDirectChat(data);
 }
 
 async function openDirectChat(chatId){
- activeChatId=chatId;
-
- const chat=chatsCache.find(c=>c.id===chatId);
-
- if(chat?.peer)activePeer=chat.peer;
-
- if(!activePeer){
-  const {data:members}=await db.from('chat_members')
-   .select('user_id')
-   .eq('chat_id',chatId)
-   .neq('user_id',currentUser.id)
-   .limit(1);
-
-  const pid=members?.[0]?.user_id;
-
-  if(pid){
-   const {data}=await db.from('profiles')
-    .select('*')
-    .eq('id',pid)
-    .single();
-
-   activePeer=data;
-  }
- }
-
- el('emptyState').classList.add('hidden');
- el('conversation').classList.remove('hidden');
- el('mainView').classList.add('convo');
-
- el('peerName').textContent=activePeer?.display_name||'Пользователь';
- el('peerUsername').textContent=activePeer?.username?'@'+activePeer.username:'';
-
- el('peerAvatar').innerHTML=activePeer?.avatar_url
-  ?`<img src="${escapeHtml(activePeer.avatar_url)}" alt="">`
-  :escapeHtml(initials(activePeer?.display_name));
-
- await loadMessages();
-
- if(messageChannel)await db.removeChannel(messageChannel);
-
- messageChannel=db.channel('messages-'+chatId)
-  .on('postgres_changes',{
-   event:'INSERT',
-   schema:'public',
-   table:'messages',
-   filter:'chat_id=eq.'+chatId
-  },()=>loadMessages())
-  .subscribe();
-
- renderChats();
+activeChatId=chatId;
+const chat=chatsCache.find(c=>c.id===chatId);
+if(chat?.peer)activePeer=chat.peer;
+if(!activePeer){
+const {data:members}=await db.from('chat_members').select('user_id').eq('chat_id',chatId).neq('user_id',currentUser.id).limit(1);
+const pid=members?.[0]?.user_id;
+if(pid){const {data}=await db.from('profiles').select('*').eq('id',pid).single();activePeer=data}
+}
+el('emptyState').classList.add('hidden');
+el('conversation').classList.remove('hidden');
+el('mainView').classList.add('convo');
+el('peerName').textContent=activePeer?.display_name||'Пользователь';
+el('peerUsername').textContent=activePeer?.username?'@'+activePeer.username:'';
+el('peerAvatar').innerHTML=activePeer?.avatar_url?`<img src="${escapeHtml(activePeer.avatar_url)}">`:escapeHtml(initials(activePeer?.display_name));
+await loadMessages();
+if(messageChannel)await db.removeChannel(messageChannel);
+messageChannel=db.channel('messages-'+chatId).on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'chat_id=eq.'+chatId},()=>{loadMessages();loadChats()}).subscribe();
+renderChats();
 }
 
 async function loadMessages(){
- if(!activeChatId)return;
-
- const {data,error}=await db.from('messages')
-  .select('*')
-  .eq('chat_id',activeChatId)
-  .order('created_at',{ascending:true});
-
- if(error){
-  el('messages').innerHTML='<div class="muted">'+escapeHtml(error.message)+'</div>';
-  return;
- }
-
- let lastDay='';
-
- el('messages').innerHTML=(data||[]).map(m=>{
-  const date=new Date(m.created_at);
-  const dayKey=date.toLocaleDateString('ru-RU');
-
-  const dayLabel=dayKey===new Date().toLocaleDateString('ru-RU')
-   ?'Сегодня'
-   :dayKey;
-
-  const divider=dayKey!==lastDay
-   ?`<div class="date-divider">${dayLabel}</div>`
-   :'';
-
-  lastDay=dayKey;
-
-  return divider+`
-   <div class="bubble ${m.sender_id===currentUser.id?'mine':''}">
-    ${escapeHtml(m.content)}
-    <div class="time">
-     ${date.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
-     ${m.sender_id===currentUser.id?' ✓':''}
-    </div>
-   </div>
-  `;
- }).join('');
-
- el('messages').scrollTop=el('messages').scrollHeight;
+if(!activeChatId)return;
+const {data,error}=await db.from('messages').select('*').eq('chat_id',activeChatId).order('created_at',{ascending:true});
+if(error){el('messages').innerHTML='<div class="muted">'+escapeHtml(error.message)+'</div>';return}
+for(const m of (data||[])){
+if(m.media_path){
+const {data:signed}=await db.storage.from('nexo-media').createSignedUrl(m.media_path,3600);
+m.media_url=signed?.signedUrl||'';
+}
+}
+const pinned=(data||[]).filter(m=>m.is_pinned);
+const latestPinned=pinned.length?pinned[pinned.length-1]:null;
+pinnedMessageId=latestPinned?.id||null;
+el('pinnedBar').classList.toggle('show',!!latestPinned);
+el('pinnedText').textContent=latestPinned?(latestPinned.message_type==='text'?latestPinned.content:(latestPinned.message_type==='image'?'📷 Фотография':'🎙 Голосовое сообщение')):'';
+let lastDay='';
+el('messages').innerHTML=(data||[]).map(m=>{
+const date=new Date(m.created_at);
+const day=date.toLocaleDateString('ru-RU');
+const divider=day!==lastDay?`<div class="date-divider">${day===new Date().toLocaleDateString('ru-RU')?'Сегодня':day}</div>`:'';
+lastDay=day;
+const mine=m.sender_id===currentUser.id;
+let body='';
+if(m.message_type==='image'&&m.media_path)body=`<img class="media-image" src="${escapeHtml(m.media_url||'')}" alt="Фотография" loading="lazy" onclick="window.open(this.src,'_blank')">`;
+else if(m.message_type==='audio'&&m.media_path)body=`<audio controls preload="metadata" src="${escapeHtml(m.media_url||'')}"></audio>`;
+else body=escapeHtml(m.content||'');
+const time=date.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+return `${divider}<div id="msg-${m.id}" class="bubble ${mine?'mine':''} ${m.is_pinned?'pinned':''}">${body}<div class="time">${time}</div><div class="bubble-actions"><button type="button" onclick="togglePin('${m.id}',${!m.is_pinned})">${m.is_pinned?'Открепить':'📌 Закрепить'}</button></div></div>`;
+}).join('');
+el('messages').scrollTop=el('messages').scrollHeight;
 }
 
 async function sendMessage(event){
- event.preventDefault();
-
- const input=el('messageInput');
- const content=input.value.trim();
-
- if(!content||!activeChatId)return;
-
- input.value='';
-
- const {error}=await db.from('messages').insert({
-  chat_id:activeChatId,
-  sender_id:currentUser.id,
-  content
- });
-
- if(error){
-  input.value=content;
-  alert(error.message);
-  return;
- }
-
- await loadMessages();
- await loadChats();
+event.preventDefault();
+const input=el('messageInput'),content=input.value.trim();
+if(!content||!activeChatId)return;
+input.value='';
+const {error}=await db.from('messages').insert({chat_id:activeChatId,sender_id:currentUser.id,content,message_type:'text'});
+if(error){input.value=content;alert(error.message);return}
+await loadMessages();await loadChats();
 }
 
-function insertEmoji(){
- const input=el('messageInput');
- const emoji=' ❤️';
+async function togglePin(messageId,shouldPin){
+if(!activeChatId)return;
+const {error}=await db.from('messages').update({is_pinned:shouldPin,pinned_at:shouldPin?new Date().toISOString():null,pinned_by:shouldPin?currentUser.id:null}).eq('id',messageId).eq('chat_id',activeChatId);
+if(error){alert('Не удалось изменить закрепление: '+error.message);return}
+await loadMessages();
+}
+async function unpinMessage(){if(pinnedMessageId)await togglePin(pinnedMessageId,false)}
+function jumpToPinned(){if(!pinnedMessageId)return;el('msg-'+pinnedMessageId)?.scrollIntoView({behavior:'smooth',block:'center'})}
 
- const start=input.selectionStart??input.value.length;
- const end=input.selectionEnd??input.value.length;
-
- input.value=input.value.slice(0,start)+emoji+input.value.slice(end);
- input.focus();
- input.setSelectionRange(start+emoji.length,start+emoji.length);
+function safeExtension(name,fallback){
+const ext=(name.split('.').pop()||fallback).toLowerCase().replace(/[^a-z0-9]/g,'');
+return ext.slice(0,8)||fallback;
 }
 
-function showGiftInfo(){
- alert('Подарки NEXO скоро появятся ✨');
+async function uploadAttachment(input,type){
+const file=input.files?.[0];
+input.value='';
+if(!file||!activeChatId)return;
+const isImage=type==='image';
+const max=isImage?12*1024*1024:20*1024*1024;
+if(file.size>max){alert(isImage?'Максимальный размер фотографии — 12 МБ.':'Максимальный размер аудио — 20 МБ.');return}
+if(isImage&&!file.type.startsWith('image/')){alert('Выбери изображение.');return}
+if(!isImage&&!file.type.startsWith('audio/')){alert('Выбери аудиофайл.');return}
+const ext=safeExtension(file.name,isImage?'jpg':'m4a');
+const path=`${activeChatId}/${currentUser.id}/${crypto.randomUUID()}.${ext}`;
+const {error:uploadError}=await db.storage.from('nexo-media').upload(path,file,{contentType:file.type||undefined,upsert:false});
+if(uploadError){alert('Ошибка загрузки: '+uploadError.message);return}
+const {error:messageError}=await db.from('messages').insert({chat_id:activeChatId,sender_id:currentUser.id,content:'',message_type:type,media_path:path,file_name:file.name});
+if(messageError){await db.storage.from('nexo-media').remove([path]);alert('Файл загружен, но сообщение не отправлено: '+messageError.message);return}
+await loadMessages();await loadChats();
 }
 
-function showChatInfo(){
- alert((activePeer?.display_name||'Чат')+(activePeer?.username?' · @'+activePeer.username:''));
+async function toggleRecording(){
+const button=el('recordButton');
+if(mediaRecorder&&mediaRecorder.state==='recording'){
+mediaRecorder.stop();button.classList.remove('recording');button.textContent='🎙';return;
+}
+if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){alert('Запись голосовых не поддерживается этим браузером. Открой NEXO в Safari через HTTPS.');return}
+try{
+recordingStream=await navigator.mediaDevices.getUserMedia({audio:true});
+const preferred=['audio/mp4','audio/webm;codecs=opus','audio/webm'];
+const mime=preferred.find(t=>MediaRecorder.isTypeSupported(t));
+mediaRecorder=new MediaRecorder(recordingStream,mime?{mimeType:mime}:undefined);
+recordedChunks=[];
+mediaRecorder.ondataavailable=e=>{if(e.data?.size)recordedChunks.push(e.data)};
+mediaRecorder.onstop=async()=>{
+const blob=new Blob(recordedChunks,{type:mediaRecorder.mimeType||'audio/mp4'});
+recordingStream?.getTracks().forEach(t=>t.stop());
+recordingStream=null;
+if(blob.size){
+const ext=blob.type.includes('webm')?'webm':'m4a';
+const file=new File([blob],`voice-${Date.now()}.${ext}`,{type:blob.type||'audio/mp4'});
+await uploadAttachment({files:[file],value:''},'audio');
+}
+};
+mediaRecorder.start();
+button.classList.add('recording');
+button.textContent='■';
+}catch(err){
+recordingStream?.getTracks().forEach(t=>t.stop());
+recordingStream=null;
+alert('Не удалось включить микрофон: '+err.message);
+}
 }
 
-function backToChats(){
- el('mainView').classList.remove('convo');
-}
+function backToChats(){el('mainView').classList.remove('convo')}
 
 (async()=>{
- const {data:{session}}=await db.auth.getSession();
-
- if(session?.user)await boot(session.user);
-
- db.auth.onAuthStateChange((event,session)=>{
-  if(event==='SIGNED_OUT'){
-   el('mainView').classList.add('hidden');
-   el('authView').classList.remove('hidden');
-  }
- });
+const {data:{session}}=await db.auth.getSession();
+if(session?.user)await boot(session.user);
+db.auth.onAuthStateChange((event,session)=>{
+if(event==='SIGNED_OUT'){
+el('mainView').classList.add('hidden');
+el('authView').classList.remove('hidden');
+}
+});
 })();
 </script>
 </body>
