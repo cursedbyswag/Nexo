@@ -8,158 +8,618 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#111114;--panel2:#18181c;--line:#29292f;--text:#f5f5f7;--muted:#92929d;--accent:#fff;--danger:#ff626d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17171d 0%,#09090b 55%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit}.hidden{display:none!important}.app{max-width:1100px;margin:auto;min-height:100vh;padding:20px}.brand{font-size:27px;font-weight:850;letter-spacing:3px}.tag{color:var(--muted);font-size:12px;margin-top:3px}.auth-wrap{min-height:90vh;display:grid;place-items:center}.auth{width:min(420px,100%);background:#121216dd;border:1px solid var(--line);border-radius:25px;padding:27px;box-shadow:0 25px 90px #0008;backdrop-filter:blur(20px)}.auth .brand{text-align:center;margin-bottom:5px}.auth .tag{text-align:center;margin-bottom:25px}.field{width:100%;padding:14px 15px;border-radius:13px;border:1px solid var(--line);background:#0b0b0e;color:var(--text);outline:none;margin:7px 0}.field:focus{border-color:#777}.primary{background:#f4f4f5;color:#111;padding:13px 17px;border-radius:13px;font-weight:750;width:100%;margin-top:10px}.secondary{background:var(--panel2);border:1px solid var(--line);padding:11px 14px;border-radius:12px}.muted{color:var(--muted)}.auth-switch{text-align:center;margin-top:17px;color:var(--muted);font-size:13px}.link{background:none;color:#fff;text-decoration:underline;padding:0}.error{color:var(--danger);font-size:13px;min-height:18px;margin-top:10px}.layout{display:grid;grid-template-columns:340px 1fr;gap:15px;height:calc(100vh - 40px);min-height:550px}.sidebar,.chat-panel{background:#111114d9;border:1px solid var(--line);border-radius:22px;overflow:hidden;backdrop-filter:blur(18px)}.sidebar{display:flex;flex-direction:column}.side-head{padding:20px;border-bottom:1px solid var(--line)}.topline{display:flex;align-items:center;justify-content:space-between}.icon-btn{width:39px;height:39px;border-radius:12px;background:var(--panel2);font-size:20px}.search{margin-top:17px}.chat-list{overflow:auto;padding:8px}.chat-item{display:flex;gap:12px;align-items:center;padding:13px;border-radius:15px;cursor:pointer}.chat-item:hover,.chat-item.active{background:#222228}.avatar{width:44px;height:44px;border-radius:50%;background:#292930;display:grid;place-items:center;font-weight:750;flex:none;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.chat-name{font-weight:700}.chat-preview{font-size:12px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}.side-foot{margin-top:auto;padding:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.chat-panel{display:flex;flex-direction:column}.empty{height:100%;display:grid;place-items:center;text-align:center;padding:25px;color:var(--muted)}.conversation-head{padding:15px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.messages{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:9px}.bubble{max-width:min(75%,520px);padding:11px 14px;border-radius:16px;background:#24242b;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}.bubble.mine{background:#f0f0f2;color:#111;align-self:flex-end}.time{font-size:10px;opacity:.55;margin-top:5px;text-align:right}.composer{padding:13px;border-top:1px solid var(--line);display:flex;gap:9px}.composer input{margin:0;flex:1}.send{width:48px;border-radius:13px;background:#f4f4f5;color:#111;font-size:19px}.modal-back{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:18px;z-index:5}.modal{width:min(460px,100%);max-height:80vh;overflow:auto;background:#151519;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 70px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.user-result{display:flex;align-items:center;gap:12px;padding:12px;border-radius:13px;cursor:pointer}.user-result:hover{background:#25252b}.profile-line{font-size:13px;color:var(--muted)}@media(max-width:720px){.app{padding:0}.layout{display:block;height:100dvh;min-height:0}.sidebar{height:100dvh;border:0;border-radius:0}.chat-panel{display:none;height:100dvh;border:0;border-radius:0}.layout.convo .sidebar{display:none}.layout.convo .chat-panel{display:flex}.side-head{padding:18px}.bubble{max-width:88%}.back{display:block!important}}.back{display:none}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#17171d 0%,#09090b 55%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;color:inherit}
+.hidden{display:none!important}
+.app{max-width:1100px;margin:auto;min-height:100vh;padding:20px}
+.brand{font-size:27px;font-weight:850;letter-spacing:3px}
+.tag{color:var(--muted);font-size:12px;margin-top:3px}
+.auth-wrap{min-height:90vh;display:grid;place-items:center}
+.auth{width:min(420px,100%);background:#121216dd;border:1px solid var(--line);border-radius:25px;padding:27px;box-shadow:0 25px 90px #0008;backdrop-filter:blur(20px)}
+.auth .brand{text-align:center;margin-bottom:5px}
+.auth .tag{text-align:center;margin-bottom:25px}
+.field{width:100%;padding:14px 15px;border-radius:13px;border:1px solid var(--line);background:#0b0b0e;color:var(--text);outline:none;margin:7px 0}
+.field:focus{border-color:#777}
+.primary{background:#f4f4f5;color:#111;padding:13px 17px;border-radius:13px;font-weight:750;width:100%;margin-top:10px}
+.secondary{background:var(--panel2);border:1px solid var(--line);padding:11px 14px;border-radius:12px}
+.muted{color:var(--muted)}
+.auth-switch{text-align:center;margin-top:17px;color:var(--muted);font-size:13px}
+.link{background:none;color:#fff;text-decoration:underline;padding:0}
+.error{color:var(--danger);font-size:13px;min-height:18px;margin-top:10px}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:15px;height:calc(100vh - 40px);min-height:550px}
+.sidebar,.chat-panel{background:#111114d9;border:1px solid var(--line);border-radius:22px;overflow:hidden;backdrop-filter:blur(18px)}
+.sidebar{display:flex;flex-direction:column}
+.side-head{padding:20px;border-bottom:1px solid var(--line)}
+.topline{display:flex;align-items:center;justify-content:space-between}
+.icon-btn{width:39px;height:39px;border-radius:12px;background:var(--panel2);font-size:20px}
+.search{margin-top:17px}
+.chat-list{overflow:auto;padding:8px}
+.chat-item{display:flex;gap:12px;align-items:center;padding:13px;border-radius:15px;cursor:pointer}
+.chat-item:hover,.chat-item.active{background:#222228}
+.avatar{width:44px;height:44px;border-radius:50%;background:#292930;display:grid;place-items:center;font-weight:750;flex:none;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.chat-name{font-weight:700}
+.chat-preview{font-size:12px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.side-foot{margin-top:auto;padding:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.chat-panel{display:flex;flex-direction:column}
+.empty{height:100%;display:grid;place-items:center;text-align:center;padding:25px;color:var(--muted)}
+.conversation-head{padding:13px 17px;border-bottom:1px solid #ffffff16;display:flex;align-items:center;gap:12px;background:#17131dcc;backdrop-filter:blur(24px);z-index:2;min-height:76px}
+.conversation-head .avatar{width:46px;height:46px;border:1px solid #ffffff35;box-shadow:0 4px 18px #0006}
+.peer-meta{min-width:0;flex:1}
+.peer-meta .chat-name{font-size:16px}
+.peer-status{font-size:12px;color:#c5b9c9;margin-top:3px}
+.messages{flex:1;overflow:auto;padding:18px 16px 22px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(ellipse at 18% 8%,#8d3c6333,transparent 35%),radial-gradient(ellipse at 90% 65%,#4b3b9630,transparent 38%),linear-gradient(145deg,#21141b 0%,#17121b 48%,#10131c 100%)}
+.date-divider{align-self:center;margin:10px 0 7px;padding:6px 13px;border-radius:20px;background:#17151bc9;border:1px solid #ffffff16;color:#fff;font-size:12px;box-shadow:0 4px 14px #0003}
+.bubble{max-width:min(82%,540px);padding:10px 13px 7px;border-radius:19px 19px 19px 6px;background:#29252dcc;border:1px solid #ffffff0d;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap;box-shadow:0 5px 16px #0002;backdrop-filter:blur(14px);line-height:1.35;animation:popIn .18s ease-out}
+.bubble.mine{background:linear-gradient(125deg,#9843db,#6748ed 60%,#4268ed);color:#fff;align-self:flex-end;border-radius:19px 19px 6px 19px;border:1px solid #ffffff20}
+.time{font-size:10px;opacity:.65;margin-top:5px;text-align:right;white-space:nowrap}
+.bubble.mine .time{color:#f2eaff}
+.composer{padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #ffffff18;display:flex;align-items:center;gap:8px;background:#17131dd9;backdrop-filter:blur(25px)}
+.composer input{margin:0;flex:1;min-width:0;background:#ffffff0b;border:1px solid #ffffff16;border-radius:24px;padding:13px 15px}
+.composer-tool{width:42px;height:42px;flex:none;border-radius:50%;background:#ffffff0a;border:1px solid #ffffff19;color:#e9ddeb;font-size:21px}
+.send{width:43px;height:43px;flex:none;border-radius:50%;background:linear-gradient(135deg,#a344dc,#5264f0);color:#fff;font-size:18px;box-shadow:0 5px 18px #7649db55}
+@keyframes popIn{from{opacity:0;transform:translateY(5px) scale(.98)}to{opacity:1;transform:none}}
+.modal-back{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:18px;z-index:5}
+.modal{width:min(460px,100%);max-height:80vh;overflow:auto;background:#151519;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 70px #0009}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.user-result{display:flex;align-items:center;gap:12px;padding:12px;border-radius:13px;cursor:pointer}
+.user-result:hover{background:#25252b}
+.profile-line{font-size:13px;color:var(--muted)}
+@media(max-width:720px){
+.app{padding:0}
+.layout{display:block;height:100dvh;min-height:0}
+.sidebar{height:100dvh;border:0;border-radius:0}
+.chat-panel{display:none;height:100dvh;border:0;border-radius:0;background:#151219}
+.layout.convo .sidebar{display:none}
+.layout.convo .chat-panel{display:flex}
+.side-head{padding:18px}
+.bubble{max-width:88%}
+.messages{padding:14px 12px 20px}
+.back{display:block!important}
+}
+.back{display:none}
 </style>
 </head>
 <body>
 <div class="app">
-  <section id="authView" class="auth-wrap">
-    <div class="auth">
-      <div class="brand">NEXO</div><div class="tag">Connect beyond</div>
-      <h2 id="authTitle">Вход в NEXO</h2>
-      <input id="email" class="field" type="email" placeholder="Электронная почта" autocomplete="email">
-      <input id="password" class="field" type="password" placeholder="Пароль" autocomplete="current-password">
-      <div id="registerFields" class="hidden">
-        <input id="username" class="field" placeholder="Username (например, alex)" maxlength="24">
-        <input id="displayName" class="field" placeholder="Отображаемое имя">
-      </div>
-      <button id="authButton" class="primary" onclick="submitAuth()">Войти</button>
-      <div id="authError" class="error"></div>
-      <div class="auth-switch"><span id="switchText">Нет аккаунта?</span> <button class="link" onclick="toggleAuth()">Создать аккаунт</button></div>
-    </div>
-  </section>
+<section id="authView" class="auth-wrap">
+<div class="auth">
+<div class="brand">NEXO</div>
+<div class="tag">Connect beyond</div>
+<h2 id="authTitle">Вход в NEXO</h2>
+<input id="email" class="field" type="email" placeholder="Электронная почта" autocomplete="email">
+<input id="password" class="field" type="password" placeholder="Пароль" autocomplete="current-password">
+<div id="registerFields" class="hidden">
+<input id="username" class="field" placeholder="Username (например, alex)" maxlength="24">
+<input id="displayName" class="field" placeholder="Отображаемое имя">
+</div>
+<button id="authButton" class="primary" onclick="submitAuth()">Войти</button>
+<div id="authError" class="error"></div>
+<div class="auth-switch">
+<span id="switchText">Нет аккаунта?</span>
+<button class="link" onclick="toggleAuth()">Создать аккаунт</button>
+</div>
+</div>
+</section>
 
-  <main id="mainView" class="layout hidden">
-    <aside class="sidebar">
-      <div class="side-head">
-        <div class="topline"><div><div class="brand">NEXO</div><div class="tag">Connect beyond</div></div><button class="icon-btn" onclick="openSearch()" aria-label="Найти пользователя">＋</button></div>
-        <input id="chatSearch" class="field search" placeholder="Поиск по чатам" oninput="filterChats()">
-      </div>
-      <div id="chatList" class="chat-list"></div>
-      <div class="side-foot"><div><b id="myName">Профиль</b><div class="profile-line" id="myUsername"></div></div><button class="secondary" onclick="logout()">Выйти</button></div>
-    </aside>
-    <section class="chat-panel">
-      <div id="emptyState" class="empty"><div><div style="font-size:35px;margin-bottom:10px">✦</div><b style="color:#eee">Добро пожаловать в NEXO</b><p>Выберите чат или найдите пользователя.</p></div></div>
-      <div id="conversation" class="hidden" style="display:flex;flex-direction:column;height:100%">
-        <header class="conversation-head"><button class="icon-btn back" onclick="backToChats()">‹</button><div class="avatar" id="peerAvatar">N</div><div><div class="chat-name" id="peerName">Чат</div><div class="profile-line" id="peerUsername"></div></div></header>
-        <div id="messages" class="messages"></div>
-        <form class="composer" onsubmit="sendMessage(event)"><input id="messageInput" class="field" placeholder="Сообщение..." autocomplete="off"><button class="send" type="submit">➤</button></form>
-      </div>
-    </section>
-  </main>
+<main id="mainView" class="layout hidden">
+<aside class="sidebar">
+<div class="side-head">
+<div class="topline">
+<div>
+<div class="brand">NEXO</div>
+<div class="tag">Connect beyond</div>
+</div>
+<button class="icon-btn" onclick="openSearch()" aria-label="Найти пользователя">＋</button>
+</div>
+<input id="chatSearch" class="field search" placeholder="Поиск по чатам" oninput="filterChats()">
+</div>
+<div id="chatList" class="chat-list"></div>
+<div class="side-foot">
+<div>
+<b id="myName">Профиль</b>
+<div class="profile-line" id="myUsername"></div>
+</div>
+<button class="secondary" onclick="logout()">Выйти</button>
+</div>
+</aside>
+
+<section class="chat-panel">
+<div id="emptyState" class="empty">
+<div>
+<div style="font-size:35px;margin-bottom:10px">✦</div>
+<b style="color:#eee">Добро пожаловать в NEXO</b>
+<p>Выберите чат или найдите пользователя.</p>
+</div>
+</div>
+<div id="conversation" class="hidden" style="display:flex;flex-direction:column;height:100%">
+<header class="conversation-head">
+<button class="icon-btn back" onclick="backToChats()" aria-label="Назад">‹</button>
+<div class="avatar" id="peerAvatar">N</div>
+<div class="peer-meta">
+<div class="chat-name" id="peerName">Чат</div>
+<div class="peer-status" id="peerUsername">NEXO</div>
+</div>
+<button class="icon-btn" onclick="showChatInfo()" aria-label="Информация">⋯</button>
+</header>
+<div id="messages" class="messages"></div>
+<form class="composer" onsubmit="sendMessage(event)">
+<button class="composer-tool" type="button" onclick="insertEmoji()" aria-label="Эмодзи">☺</button>
+<input id="messageInput" class="field" placeholder="Сообщение" autocomplete="off">
+<button class="composer-tool" type="button" onclick="showGiftInfo()" aria-label="Подарки">♧</button>
+<button class="send" type="submit" aria-label="Отправить">➤</button>
+</form>
+</div>
+</section>
+</main>
 </div>
 
 <div id="searchModal" class="modal-back hidden" onclick="if(event.target===this)closeSearch()">
-  <div class="modal"><div class="modal-head"><h3 style="margin:0">Найти пользователя</h3><button class="icon-btn" onclick="closeSearch()">×</button></div>
-    <input id="userSearch" class="field" placeholder="Введите username" oninput="searchUsers()">
-    <div id="userResults" class="muted" style="padding:10px 2px">Введите username пользователя.</div>
-  </div>
+<div class="modal">
+<div class="modal-head">
+<h3 style="margin:0">Найти пользователя</h3>
+<button class="icon-btn" onclick="closeSearch()">×</button>
+</div>
+<input id="userSearch" class="field" placeholder="Введите username" oninput="searchUsers()">
+<div id="userResults" class="muted" style="padding:10px 2px">Введите username пользователя.</div>
+</div>
 </div>
 
 <script>
 const SUPABASE_URL = 'https://ossqiqbgcksgusrofvhh.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_K_7UWYSZc7rIdHARlv1HjA_1zzwICK5';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser = null, currentProfile = null, activeChatId = null, activePeer = null, messageChannel = null, authMode = 'login', chatsCache = [];
 
-function el(id){return document.getElementById(id)}
-function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function initials(s='NEXO'){return (s.trim()[0]||'N').toUpperCase()}
-function toggleAuth(){authMode=authMode==='login'?'register':'login';el('registerFields').classList.toggle('hidden',authMode!=='register');el('authTitle').textContent=authMode==='login'?'Вход в NEXO':'Создать аккаунт';el('authButton').textContent=authMode==='login'?'Войти':'Зарегистрироваться';el('switchText').textContent=authMode==='login'?'Нет аккаунта?':'Уже есть аккаунт?';document.querySelector('.auth-switch .link').textContent=authMode==='login'?'Создать аккаунт':'Войти';el('authError').textContent=''}
-async function submitAuth(){
- const email=el('email').value.trim(),password=el('password').value;
+let currentUser = null;
+let currentProfile = null;
+let activeChatId = null;
+let activePeer = null;
+let messageChannel = null;
+let authMode = 'login';
+let chatsCache = [];
+
+function el(id){
+ return document.getElementById(id);
+}
+
+function escapeHtml(s=''){
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
+
+function initials(s='NEXO'){
+ return (s.trim()[0]||'N').toUpperCase();
+}
+
+function toggleAuth(){
+ authMode=authMode==='login'?'register':'login';
+ el('registerFields').classList.toggle('hidden',authMode!=='register');
+ el('authTitle').textContent=authMode==='login'?'Вход в NEXO':'Создать аккаунт';
+ el('authButton').textContent=authMode==='login'?'Войти':'Зарегистрироваться';
+ el('switchText').textContent=authMode==='login'?'Нет аккаунта?':'Уже есть аккаунт?';
+ document.querySelector('.auth-switch .link').textContent=authMode==='login'?'Создать аккаунт':'Войти';
  el('authError').textContent='';
- if(!email||!password){el('authError').textContent='Заполните почту и пароль.';return}
+}
+
+async function submitAuth(){
+ const email=el('email').value.trim();
+ const password=el('password').value;
+ el('authError').textContent='';
+
+ if(!email||!password){
+  el('authError').textContent='Заполните почту и пароль.';
+  return;
+ }
+
  el('authButton').disabled=true;
  let result;
+
  if(authMode==='register'){
   const username=el('username').value.trim().toLowerCase().replace(/^@/,'');
   const displayName=el('displayName').value.trim()||username;
-  if(!/^[a-z0-9_]{3,24}$/.test(username)){el('authError').textContent='Username: 3–24 символа, латиница, цифры или _. ';el('authButton').disabled=false;return}
-  result=await db.auth.signUp({email,password,options:{data:{username,display_name:displayName}}});
- }else result=await db.auth.signInWithPassword({email,password});
+
+  if(!/^[a-z0-9_]{3,24}$/.test(username)){
+   el('authError').textContent='Username: 3–24 символа, латиница, цифры или _.';
+   el('authButton').disabled=false;
+   return;
+  }
+
+  result=await db.auth.signUp({
+   email,
+   password,
+   options:{data:{username,display_name:displayName}}
+  });
+ }else{
+  result=await db.auth.signInWithPassword({email,password});
+ }
+
  el('authButton').disabled=false;
- if(result.error){el('authError').textContent=result.error.message;return}
- if(authMode==='register'&&!result.data.session){el('authError').textContent='Проверьте почту и подтвердите регистрацию, затем войдите.';return}
+
+ if(result.error){
+  el('authError').textContent=result.error.message;
+  return;
+ }
+
+ if(authMode==='register'&&!result.data.session){
+  el('authError').textContent='Проверьте почту и подтвердите регистрацию, затем войдите.';
+  return;
+ }
+
  await boot(result.data.user);
 }
+
 async function boot(user){
  currentUser=user;
- const {data,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();
- if(error){el('authError').textContent=error.message;return}
- if(!data){el('authError').textContent='Профиль ещё создаётся. Выйдите и войдите снова.';return}
- currentProfile=data;el('myName').textContent=data.display_name||'NEXO User';el('myUsername').textContent=data.username?'@'+data.username:'';
- el('authView').classList.add('hidden');el('mainView').classList.remove('hidden');await loadChats();
+
+ const {data,error}=await db.from('profiles')
+  .select('*')
+  .eq('id',user.id)
+  .maybeSingle();
+
+ if(error){
+  el('authError').textContent=error.message;
+  return;
+ }
+
+ if(!data){
+  el('authError').textContent='Профиль ещё создаётся. Выйдите и войдите снова.';
+  return;
+ }
+
+ currentProfile=data;
+ el('myName').textContent=data.display_name||'NEXO User';
+ el('myUsername').textContent=data.username?'@'+data.username:'';
+
+ el('authView').classList.add('hidden');
+ el('mainView').classList.remove('hidden');
+
+ await loadChats();
 }
-async function logout(){if(messageChannel)await db.removeChannel(messageChannel);await db.auth.signOut();currentUser=null;currentProfile=null;activeChatId=null;el('mainView').classList.add('hidden');el('authView').classList.remove('hidden')}
+
+async function logout(){
+ if(messageChannel)await db.removeChannel(messageChannel);
+ await db.auth.signOut();
+
+ currentUser=null;
+ currentProfile=null;
+ activeChatId=null;
+
+ el('mainView').classList.add('hidden');
+ el('authView').classList.remove('hidden');
+}
+
 async function loadChats(){
  if(!currentUser)return;
- const {data:members,error}=await db.from('chat_members').select('chat_id').eq('user_id',currentUser.id);
- if(error){el('chatList').innerHTML='<p class="muted" style="padding:12px">'+escapeHtml(error.message)+'</p>';return}
+
+ const {data:members,error}=await db.from('chat_members')
+  .select('chat_id')
+  .eq('user_id',currentUser.id);
+
+ if(error){
+  el('chatList').innerHTML='<p class="muted" style="padding:12px">'+escapeHtml(error.message)+'</p>';
+  return;
+ }
+
  const ids=[...new Set((members||[]).map(x=>x.chat_id))];
- if(!ids.length){chatsCache=[];renderChats();return}
- const {data:allMembers}=await db.from('chat_members').select('chat_id,user_id').in('chat_id',ids);
- const peerIds=[...new Set((allMembers||[]).filter(x=>x.user_id!==currentUser.id).map(x=>x.user_id))];
- const {data:profiles}=peerIds.length?await db.from('profiles').select('id,username,display_name,avatar_url').in('id',peerIds):{data:[]};
- const {data:msgs}=await db.from('messages').select('chat_id,content,created_at').in('chat_id',ids).order('created_at',{ascending:false});
- chatsCache=ids.map(id=>{const member=(allMembers||[]).find(m=>m.chat_id===id&&m.user_id!==currentUser.id);const peer=(profiles||[]).find(p=>p.id===member?.user_id);const msg=(msgs||[]).find(m=>m.chat_id===id);return {id,peer,preview:msg?.content||'Начните общение'} }).filter(c=>c.peer);
+
+ if(!ids.length){
+  chatsCache=[];
+  renderChats();
+  return;
+ }
+
+ const {data:allMembers}=await db.from('chat_members')
+  .select('chat_id,user_id')
+  .in('chat_id',ids);
+
+ const peerIds=[...new Set((allMembers||[])
+  .filter(x=>x.user_id!==currentUser.id)
+  .map(x=>x.user_id))];
+
+ const {data:profiles}=peerIds.length
+  ?await db.from('profiles').select('id,username,display_name,avatar_url').in('id',peerIds)
+  :{data:[]};
+
+ const {data:msgs}=await db.from('messages')
+  .select('chat_id,content,created_at')
+  .in('chat_id',ids)
+  .order('created_at',{ascending:false});
+
+ chatsCache=ids.map(id=>{
+  const member=(allMembers||[]).find(m=>m.chat_id===id&&m.user_id!==currentUser.id);
+  const peer=(profiles||[]).find(p=>p.id===member?.user_id);
+  const msg=(msgs||[]).find(m=>m.chat_id===id);
+
+  return {
+   id,
+   peer,
+   preview:msg?.content||'Начните общение'
+  };
+ }).filter(c=>c.peer);
+
  renderChats();
 }
+
 function renderChats(){
  const q=(el('chatSearch').value||'').toLowerCase();
- const list=chatsCache.filter(c=>(c.peer.display_name||'').toLowerCase().includes(q)||(c.peer.username||'').toLowerCase().includes(q));
- el('chatList').innerHTML='<div class="chat-item" onclick="openFavorites()"><div class="avatar">★</div><div><div class="chat-name">Избранное</div><div class="chat-preview">Личные заметки</div></div></div>'+list.map(c=>`<div class="chat-item ${c.id===activeChatId?'active':''}" onclick="openDirectChat('${c.id}')"><div class="avatar">${c.peer.avatar_url?`<img src="${escapeHtml(c.peer.avatar_url)}">`:escapeHtml(initials(c.peer.display_name))}</div><div style="min-width:0"><div class="chat-name">${escapeHtml(c.peer.display_name||c.peer.username||'NEXO User')}</div><div class="chat-preview">${escapeHtml(c.preview)}</div></div></div>`).join('');
+
+ const list=chatsCache.filter(c=>
+  (c.peer.display_name||'').toLowerCase().includes(q)||
+  (c.peer.username||'').toLowerCase().includes(q)
+ );
+
+ el('chatList').innerHTML=
+ '<div class="chat-item" onclick="openFavorites()"><div class="avatar">★</div><div><div class="chat-name">Избранное</div><div class="chat-preview">Личные заметки</div></div></div>'+
+ list.map(c=>`
+  <div class="chat-item ${c.id===activeChatId?'active':''}" onclick="openDirectChat('${c.id}')">
+   <div class="avatar">
+    ${c.peer.avatar_url?`<img src="${escapeHtml(c.peer.avatar_url)}">`:escapeHtml(initials(c.peer.display_name))}
+   </div>
+   <div style="min-width:0">
+    <div class="chat-name">${escapeHtml(c.peer.display_name||c.peer.username||'NEXO User')}</div>
+    <div class="chat-preview">${escapeHtml(c.preview)}</div>
+   </div>
+  </div>
+ `).join('');
 }
-function filterChats(){renderChats()}
-function openFavorites(){activeChatId=null;if(messageChannel){db.removeChannel(messageChannel);messageChannel=null}el('conversation').classList.add('hidden');el('emptyState').classList.remove('hidden');el('emptyState').innerHTML='<div><div style="font-size:35px">★</div><b style="color:#eee">Избранное</b><p>Личные заметки появятся здесь в следующем обновлении.</p></div>';el('mainView').classList.add('convo')}
-function openSearch(){el('searchModal').classList.remove('hidden');el('userSearch').value='';el('userResults').textContent='Введите username пользователя.';el('userSearch').focus()}
-function closeSearch(){el('searchModal').classList.add('hidden')}
-let searchTimer;
-function searchUsers(){clearTimeout(searchTimer);searchTimer=setTimeout(runUserSearch,250)}
-async function runUserSearch(){
- const q=el('userSearch').value.trim().replace(/^@/,'').toLowerCase();
- if(q.length<2){el('userResults').textContent='Введите минимум 2 символа.';return}
- el('userResults').textContent='Поиск...';
- const {data,error}=await db.from('profiles').select('id,username,display_name,avatar_url').ilike('username',q+'%').neq('id',currentUser.id).limit(20);
- if(error){el('userResults').textContent=error.message;return}
- if(!data?.length){el('userResults').textContent='Пользователи не найдены.';return}
- el('userResults').innerHTML=data.map(u=>`<div class="user-result" onclick="startDirectChat('${u.id}')"><div class="avatar">${u.avatar_url?`<img src="${escapeHtml(u.avatar_url)}">`:escapeHtml(initials(u.display_name))}</div><div><b>${escapeHtml(u.display_name||'NEXO User')}</b><div class="profile-line">@${escapeHtml(u.username||'')}</div></div></div>`).join('');
-}
-async function startDirectChat(userId){
- const {data,error}=await db.rpc('create_direct_chat',{p_target_user:userId});
- if(error){el('userResults').textContent=error.message;return}
- closeSearch();await loadChats();await openDirectChat(data);
-}
-async function openDirectChat(chatId){
- activeChatId=chatId;const chat=chatsCache.find(c=>c.id===chatId);
- if(chat?.peer)activePeer=chat.peer;
- if(!activePeer){const {data:members}=await db.from('chat_members').select('user_id').eq('chat_id',chatId).neq('user_id',currentUser.id).limit(1);const pid=members?.[0]?.user_id;if(pid){const {data}=await db.from('profiles').select('*').eq('id',pid).single();activePeer=data}}
- el('emptyState').classList.add('hidden');el('conversation').classList.remove('hidden');el('mainView').classList.add('convo');
- el('peerName').textContent=activePeer?.display_name||'Пользователь';el('peerUsername').textContent=activePeer?.username?'@'+activePeer.username:'';el('peerAvatar').textContent=initials(activePeer?.display_name);
- await loadMessages();
- if(messageChannel)await db.removeChannel(messageChannel);
- messageChannel=db.channel('messages-'+chatId).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'chat_id=eq.'+chatId},()=>loadMessages()).subscribe();
+
+function filterChats(){
  renderChats();
 }
+
+function openFavorites(){
+ activeChatId=null;
+
+ if(messageChannel){
+  db.removeChannel(messageChannel);
+  messageChannel=null;
+ }
+
+ el('conversation').classList.add('hidden');
+ el('emptyState').classList.remove('hidden');
+
+ el('emptyState').innerHTML=
+ '<div><div style="font-size:35px">★</div><b style="color:#eee">Избранное</b><p>Личные заметки появятся здесь в следующем обновлении.</p></div>';
+
+ el('mainView').classList.add('convo');
+}
+
+function openSearch(){
+ el('searchModal').classList.remove('hidden');
+ el('userSearch').value='';
+ el('userResults').textContent='Введите username пользователя.';
+ el('userSearch').focus();
+}
+
+function closeSearch(){
+ el('searchModal').classList.add('hidden');
+}
+
+let searchTimer;
+
+function searchUsers(){
+ clearTimeout(searchTimer);
+ searchTimer=setTimeout(runUserSearch,250);
+}
+
+async function runUserSearch(){
+ const q=el('userSearch').value.trim().replace(/^@/,'').toLowerCase();
+
+ if(q.length<2){
+  el('userResults').textContent='Введите минимум 2 символа.';
+  return;
+ }
+
+ el('userResults').textContent='Поиск...';
+
+ const {data,error}=await db.from('profiles')
+  .select('id,username,display_name,avatar_url')
+  .ilike('username',q+'%')
+  .neq('id',currentUser.id)
+  .limit(20);
+
+ if(error){
+  el('userResults').textContent=error.message;
+  return;
+ }
+
+ if(!data?.length){
+  el('userResults').textContent='Пользователи не найдены.';
+  return;
+ }
+
+ el('userResults').innerHTML=data.map(u=>`
+  <div class="user-result" onclick="startDirectChat('${u.id}')">
+   <div class="avatar">
+    ${u.avatar_url?`<img src="${escapeHtml(u.avatar_url)}">`:escapeHtml(initials(u.display_name))}
+   </div>
+   <div>
+    <b>${escapeHtml(u.display_name||'NEXO User')}</b>
+    <div class="profile-line">@${escapeHtml(u.username||'')}</div>
+   </div>
+  </div>
+ `).join('');
+}
+
+async function startDirectChat(userId){
+ const {data,error}=await db.rpc('create_direct_chat',{
+  p_target_user:userId
+ });
+
+ if(error){
+  el('userResults').textContent=error.message;
+  return;
+ }
+
+ closeSearch();
+ await loadChats();
+ await openDirectChat(data);
+}
+
+async function openDirectChat(chatId){
+ activeChatId=chatId;
+
+ const chat=chatsCache.find(c=>c.id===chatId);
+
+ if(chat?.peer)activePeer=chat.peer;
+
+ if(!activePeer){
+  const {data:members}=await db.from('chat_members')
+   .select('user_id')
+   .eq('chat_id',chatId)
+   .neq('user_id',currentUser.id)
+   .limit(1);
+
+  const pid=members?.[0]?.user_id;
+
+  if(pid){
+   const {data}=await db.from('profiles')
+    .select('*')
+    .eq('id',pid)
+    .single();
+
+   activePeer=data;
+  }
+ }
+
+ el('emptyState').classList.add('hidden');
+ el('conversation').classList.remove('hidden');
+ el('mainView').classList.add('convo');
+
+ el('peerName').textContent=activePeer?.display_name||'Пользователь';
+ el('peerUsername').textContent=activePeer?.username?'@'+activePeer.username:'';
+
+ el('peerAvatar').innerHTML=activePeer?.avatar_url
+  ?`<img src="${escapeHtml(activePeer.avatar_url)}" alt="">`
+  :escapeHtml(initials(activePeer?.display_name));
+
+ await loadMessages();
+
+ if(messageChannel)await db.removeChannel(messageChannel);
+
+ messageChannel=db.channel('messages-'+chatId)
+  .on('postgres_changes',{
+   event:'INSERT',
+   schema:'public',
+   table:'messages',
+   filter:'chat_id=eq.'+chatId
+  },()=>loadMessages())
+  .subscribe();
+
+ renderChats();
+}
+
 async function loadMessages(){
  if(!activeChatId)return;
- const {data,error}=await db.from('messages').select('*').eq('chat_id',activeChatId).order('created_at',{ascending:true});
- if(error){el('messages').innerHTML='<div class="muted">'+escapeHtml(error.message)+'</div>';return}
- el('messages').innerHTML=(data||[]).map(m=>`<div class="bubble ${m.sender_id===currentUser.id?'mine':''}">${escapeHtml(m.content)}<div class="time">${new Date(m.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</div></div>`).join('');
+
+ const {data,error}=await db.from('messages')
+  .select('*')
+  .eq('chat_id',activeChatId)
+  .order('created_at',{ascending:true});
+
+ if(error){
+  el('messages').innerHTML='<div class="muted">'+escapeHtml(error.message)+'</div>';
+  return;
+ }
+
+ let lastDay='';
+
+ el('messages').innerHTML=(data||[]).map(m=>{
+  const date=new Date(m.created_at);
+  const dayKey=date.toLocaleDateString('ru-RU');
+
+  const dayLabel=dayKey===new Date().toLocaleDateString('ru-RU')
+   ?'Сегодня'
+   :dayKey;
+
+  const divider=dayKey!==lastDay
+   ?`<div class="date-divider">${dayLabel}</div>`
+   :'';
+
+  lastDay=dayKey;
+
+  return divider+`
+   <div class="bubble ${m.sender_id===currentUser.id?'mine':''}">
+    ${escapeHtml(m.content)}
+    <div class="time">
+     ${date.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+     ${m.sender_id===currentUser.id?' ✓':''}
+    </div>
+   </div>
+  `;
+ }).join('');
+
  el('messages').scrollTop=el('messages').scrollHeight;
 }
+
 async function sendMessage(event){
- event.preventDefault();const input=el('messageInput'),content=input.value.trim();if(!content||!activeChatId)return;
+ event.preventDefault();
+
+ const input=el('messageInput');
+ const content=input.value.trim();
+
+ if(!content||!activeChatId)return;
+
  input.value='';
- const {error}=await db.from('messages').insert({chat_id:activeChatId,sender_id:currentUser.id,content});
- if(error){input.value=content;alert(error.message);return}
- await loadMessages();await loadChats();
+
+ const {error}=await db.from('messages').insert({
+  chat_id:activeChatId,
+  sender_id:currentUser.id,
+  content
+ });
+
+ if(error){
+  input.value=content;
+  alert(error.message);
+  return;
+ }
+
+ await loadMessages();
+ await loadChats();
 }
-function backToChats(){el('mainView').classList.remove('convo')}
+
+function insertEmoji(){
+ const input=el('messageInput');
+ const emoji=' ❤️';
+
+ const start=input.selectionStart??input.value.length;
+ const end=input.selectionEnd??input.value.length;
+
+ input.value=input.value.slice(0,start)+emoji+input.value.slice(end);
+ input.focus();
+ input.setSelectionRange(start+emoji.length,start+emoji.length);
+}
+
+function showGiftInfo(){
+ alert('Подарки NEXO скоро появятся ✨');
+}
+
+function showChatInfo(){
+ alert((activePeer?.display_name||'Чат')+(activePeer?.username?' · @'+activePeer.username:''));
+}
+
+function backToChats(){
+ el('mainView').classList.remove('convo');
+}
+
 (async()=>{
  const {data:{session}}=await db.auth.getSession();
+
  if(session?.user)await boot(session.user);
- db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){el('mainView').classList.add('hidden');el('authView').classList.remove('hidden')}});
+
+ db.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_OUT'){
+   el('mainView').classList.add('hidden');
+   el('authView').classList.remove('hidden');
+  }
+ });
 })();
 </script>
 </body>
